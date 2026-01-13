@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>JavaScript & ES6 Complete Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        .slide {
+            width: 100%;
+            height: 100vh;
+            display: none;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .code-block { 
+            background: #1e1e1e; 
+            color: #d4d4d4; 
+            border-radius: 8px; 
+            font-family: 'Courier New', monospace; 
+        }
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-number { color: #b5cea8; }
+        .code-function { color: #dcdcaa; }
+        .code-error { color: #f44747; }
+        .step-number { 
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6); 
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .arrow { color: #10b981; }
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 100;
+        }
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        .nav-btn {
+            background: rgba(30, 58, 138, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: rgba(30, 58, 138, 1);
+            transform: translateY(-2px);
+        }
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    <!-- Slide Navigation -->
+    <div class="navigation">
+        <button id="prev-btn" class="nav-btn">
+            <i class="fas fa-chevron-left mr-2"></i>Previous
+        </button>
+        <button id="next-btn" class="nav-btn">
+            Next<i class="fas fa-chevron-right ml-2"></i>
+        </button>
+    </div>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        Slide <span id="current-slide">1</span> of <span id="total-slides">15</span>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active" style="background: linear-gradient(135deg, #1e1b4b 0%, #0c4a6e 100%);">
+        <div class="w-full h-full flex items-center justify-center">
+            <div class="text-center px-12">
+                <div class="mb-8">
+                    <i class="fab fa-js text-yellow-400 text-6xl mb-4"></i>
+                    <h1 class="text-6xl font-bold text-white mb-2 tracking-tight">
+                        JavaScript &amp; ES6
+                        <span class="block text-4xl font-light text-blue-300 mt-2">The Modern JavaScript Guide</span>
+                    </h1>
+                </div>
+                <div class="flex justify-center space-x-8 text-blue-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-code text-green-400 mr-2"></i>
+                        <span class="text-lg">ES6 Features</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-layer-group text-purple-400 mr-2"></i>
+                        <span class="text-lg">Array Methods</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-sync-alt text-orange-400 mr-2"></i>
+                        <span class="text-lg">Async Patterns</span>
+                    </div>
+                </div>
+                <div class="mt-8 text-gray-300 text-lg">
+                    <p>From Callbacks to async/await • map, filter, reduce, find, some • let, const, arrow functions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: What is JavaScript? -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="flex flex-col w-full max-w-5xl">
+                <div class="mb-8">
+                    <h1 class="text-5xl font-bold text-white mb-4">
+                        <i class="fab fa-js text-yellow-400 mr-4"></i>
+                        What is JavaScript?
+                    </h1>
+                    <p class="text-xl text-blue-200">The language that powers the web</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-code text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Created in 1995 by Brendan Eich (Netscape)</h3>
+                                <p class="text-blue-200">Originally named LiveScript, renamed to JavaScript in just 10 days</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-globe text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Runs in browsers and on servers (Node.js)</h3>
+                                <p class="text-blue-200">Universal language for both client-side and server-side development</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-cog text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Standardized as ECMAScript (ES)</h3>
+                                <p class="text-blue-200">Specification maintained by Ecma International, with annual releases</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-orange-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-sync-alt text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Single-threaded with event loop</h3>
+                                <p class="text-blue-200">Non-blocking I/O model for handling concurrent operations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-gray-800 rounded-lg p-4 border-l-4 border-yellow-400">
+                    <p class="text-yellow-400 font-semibold mb-2">Key Characteristics:</p>
+                    <p class="text-gray-300">Dynamic, prototype-based, garbage-collected language with first-class functions and flexible syntax</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: ES6 Introduction -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="flex flex-col w-full max-w-5xl">
+                <div class="mb-8">
+                    <h1 class="text-5xl font-bold text-white mb-4">
+                        <i class="fab fa-js text-yellow-400 mr-4"></i>
+                        ES6 (ECMAScript 2015): Why it matters
+                    </h1>
+                    <p class="text-xl text-blue-200">The biggest JavaScript upgrade in a decade</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-rocket text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">First major update after years</h3>
+                                <p class="text-blue-200">Revolutionized JavaScript with modern syntax and features</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-code text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Improved readability and modularity</h3>
+                                <p class="text-blue-200">Cleaner code structure with better organization</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-star text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">let/const, arrow functions, classes</h3>
+                                <p class="text-blue-200">New syntax for cleaner, more expressive code</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-orange-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-sync text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Promises, iterators, Map/Set</h3>
+                                <p class="text-blue-200">Modern async patterns and data structures</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-gray-800 rounded-lg p-4 border-l-4 border-yellow-400">
+                    <p class="text-yellow-400 font-semibold mb-2">Universal Support:</p>
+                    <p class="text-gray-300">Modern engines support ES6 natively; use Babel to transpile for older environments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Key ES6 Features Overview -->
+    <div class="slide" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="flex flex-col w-full max-w-6xl">
+                <div class="mb-8">
+                    <h1 class="text-4xl font-bold text-white mb-2">
+                        <i class="fas fa-star text-yellow-400 mr-4"></i>
+                        Key ES6 Features Overview
+                    </h1>
+                    <p class="text-xl text-blue-200">Major improvements that transformed JavaScript</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-blue-500">
+                        <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                            <i class="fas fa-code text-blue-400 mr-3"></i>
+                            Syntax &amp; Language
+                        </h2>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>let/const, arrow functions, classes, modules</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Template literals, destructuring, default/rest/spread</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Enhanced object literals, for...of, iterators/generators</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Symbols, Map/Set/WeakMap/WeakSet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-green-500">
+                        <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                            <i class="fas fa-cogs text-green-400 mr-3"></i>
+                            APIs &amp; Patterns
+                        </h2>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Promises for asynchronous programming</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>New String/Array/Object/Number/Math methods</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Proxy/Reflect for metaprogramming</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-full p-1 mr-3 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <p>Intl for internationalization, TypedArrays</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 bg-gray-700 rounded-lg p-4 border-l-4 border-yellow-400">
+                    <p class="text-yellow-400 font-semibold mb-2">Impact:</p>
+                    <p class="text-gray-300">ES6 modernized JavaScript with cleaner syntax, better async handling, and new data structures. It made JavaScript competitive with modern languages and enabled large-scale application development.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: var vs let vs const -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-code text-yellow-400 mr-4"></i>
+                        var vs let vs const
+                    </h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-red-500">
+                            <h3 class="text-lg font-semibold text-red-400 mb-2">var <span class="text-sm text-gray-400">(function-scoped)</span></h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Function-scoped, hoisted with undefined</li>
+                                <li>• Redeclarable in same scope</li>
+                                <li>• Global declarations become window properties</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-blue-500">
+                            <h3 class="text-lg font-semibold text-blue-400 mb-2">let <span class="text-sm text-gray-400">(block-scoped)</span></h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Block-scoped, temporal dead zone</li>
+                                <li>• Cannot redeclare in same scope</li>
+                                <li>• Reassignable after declaration</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-green-500">
+                            <h3 class="text-lg font-semibold text-green-400 mb-2">const <span class="text-sm text-gray-400">(block-scoped constant)</span></h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Block-scoped like let</li>
+                                <li>• Must be initialized at declaration</li>
+                                <li>• Binding is immutable (value can be mutable)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-terminal text-green-400 mr-3"></i>
+                        Code Examples
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">Hoisting Example:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-red-400">console.log(a);</span> <span class="text-gray-500">// undefined</span><br/>
+                                <span class="text-red-400">var a = 1;</span><br/><br/>
+                                <span class="text-red-400">console.log(b);</span> <span class="text-red-500">// ReferenceError</span><br/>
+                                <span class="text-blue-400">let b = 2;</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Scope Example:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-red-400">function demo() {</span><br/>
+                                <span class="text-red-400">var x = 1;</span><br/>
+                                <span class="text-red-400">if (true) {</span><br/>
+                                <span class="text-red-400">var x = 2;</span> <span class="text-gray-500">// same binding</span><br/>
+                                <span class="text-blue-400">let y = 3;</span> <span class="text-gray-500">// block-scoped</span><br/>
+                                <span class="text-red-400">}</span><br/>
+                                <span class="text-red-400">console.log(x);</span> <span class="text-gray-500">// 2</span><br/>
+                                <span class="text-red-400">}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Const Behavior:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-green-400">const PI = 3.14;</span><br/>
+                                <span class="text-red-400">PI = 3.15;</span> <span class="text-red-500">// TypeError</span><br/><br/>
+                                <span class="text-green-400">const obj = { a: 1 };</span><br/>
+                                <span class="text-green-400">obj.a = 2;</span> <span class="text-gray-500">// OK - mutable value</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Array map() Method -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-code text-yellow-400 mr-4"></i>
+                        Array map() Method
+                    </h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-purple-500">
+                            <h3 class="text-lg font-semibold text-purple-400 mb-2">What it does</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Transforms each element using a callback function</li>
+                                <li>• Returns a new array of the same length</li>
+                                <li>• Does not mutate the original array</li>
+                                <li>• Creates a new array with transformed elements</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-green-500">
+                            <h3 class="text-lg font-semibold text-green-400 mb-2">Callback signature</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• (value, index, array) =&gt; { /* return newValue */ }</li>
+                                <li>• Index and array parameters are optional</li>
+                                <li>• Must return a value for each element</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-yellow-500">
+                            <h3 class="text-lg font-semibold text-yellow-400 mb-2">Use cases</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Transforming data (numbers to strings)</li>
+                                <li>• Extracting properties from objects</li>
+                                <li>• Applying calculations to each element</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-terminal text-green-400 mr-3"></i>
+                        Code Examples
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">Basic transformation:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const nums = [1, 2, 3];</span><br/>
+                                <span class="text-green-400">const doubled = nums.map(n</span> <span class="text-gray-500">=&gt;</span> <span class="text-green-400">n * 2);</span><br/>
+                                <span class="text-gray-500">// Result: [2, 4, 6]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">With index and array:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const labels = nums.map((n, i)</span> <span class="text-gray-500">=&gt;</span><br/>
+                                <span class="text-blue-400"> <span class="text-green-400">`#${i}:${n}`</span></span><br/>
+                                <span class="text-blue-400">);</span><br/>
+                                <span class="text-gray-500">// Result: ["#0:1", "#1:2", "#2:3"]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Extracting properties:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const users = [{name: 'Alice'}, {name: 'Bob'}];</span><br/>
+                                <span class="text-green-400">const names = users.map(u</span> <span class="text-gray-500">=&gt;</span> <span class="text-green-400">u.name);</span><br/>
+                                <span class="text-gray-500">// Result: ['Alice', 'Bob']</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Complex transformation:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const prices = [10, 20, 30];</span><br/>
+                                <span class="text-green-400">const withTax = prices.map(price</span> <span class="text-gray-500">=&gt;</span> <span class="text-gray-500">({</span><br/>
+                                <span class="text-white-400">  price,</span><br/>
+                                <span class="text-white-400">  tax: price * 0.08,</span><br/>
+                                <span class="text-white-400">  total: price * 1.08</span><br/>
+                                <span class="text-gray-500">}));</span><br/>
+                                <span class="text-gray-500">// Result: [{price: 10, tax: 0.8, total: 10.8}, ...]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Array method: filter() -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-filter text-blue-400 mr-4"></i>
+                        Array method: filter()
+                    </h1>
+                    <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-blue-500">
+                        <h3 class="text-xl font-semibold text-blue-400 mb-3">What it does:</h3>
+                        <ul class="text-gray-300 text-sm space-y-2">
+                            <li>• Keeps elements where predicate returns truthy</li>
+                            <li>• Returns a new, possibly smaller array</li>
+                            <li>• Does not mutate the original array</li>
+                            <li>• Callback: (value, index, array)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-green-500 mt-4">
+                        <h3 class="text-xl font-semibold text-green-400 mb-3">Use cases:</h3>
+                        <ul class="text-gray-300 text-sm space-y-2">
+                            <li>• Filtering by conditions (even numbers, active users)</li>
+                            <li>• Removing unwanted items</li>
+                            <li>• Data validation and cleanup</li>
+                            <li>• Creating subsets of data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-terminal text-green-400 mr-3"></i>
+                        Code Examples
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">Basic filtering:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const nums = [1, 2, 3, 4, 5, 6];</span><br/>
+                                <span class="text-green-400">const even = nums.filter(n =&gt; n % 2 === 0);</span><br/>
+                                <span class="text-gray-500">// [2, 4, 6]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Filter objects by property:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const users = [</span><br/>
+                                  <span class="text-blue-400">{id: 1, active: true},</span><br/>
+                                  <span class="text-blue-400">{id: 2, active: false},</span><br/>
+                                  <span class="text-blue-400">{id: 3, active: true}</span><br/>
+                                <span class="text-blue-400">];</span><br/><br/>
+                                <span class="text-green-400">const active = users.filter(u =&gt; u.active);</span><br/>
+                                <span class="text-gray-500">// [{id: 1, active: true}, {id: 3, active: true}]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Deduplicate by id:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-blue-400">const items = [</span><br/>
+                                  <span class="text-blue-400">{id: 1, name: 'A'},</span><br/>
+                                  <span class="text-blue-400">{id: 2, name: 'B'},</span><br/>
+                                  <span class="text-blue-400">{id: 1, name: 'A'}</span><br/>
+                                <span class="text-blue-400">];</span><br/><br/>
+                                <span class="text-green-400">const unique = items.filter((item, index, arr) =&gt;</span><br/>
+                                  <span class="text-green-400">index === arr.findIndex(i =&gt; i.id === item.id));</span><br/>
+                                <span class="text-gray-500">// [{id: 1, name: 'A'}, {id: 2, name: 'B'}]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Array method: reduce() -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-chart-line text-yellow-400 mr-4"></i>
+                        Array method: reduce()
+                    </h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-green-500">
+                            <h3 class="text-lg font-semibold text-green-400 mb-2">What it does</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Accumulates array into a single value</li>
+                                <li>• Can return number, object, array, string, etc.</li>
+                                <li>• Transforms array to any type (map-like)</li>
+                                <li>• Requires initial value for safety</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-blue-500">
+                            <h3 class="text-lg font-semibold text-blue-400 mb-2">Callback signature</h3>
+                            <p class="text-gray-300 text-sm">(accumulator, value, index, array)</p>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-purple-500">
+                            <h3 class="text-lg font-semibold text-purple-400 mb-2">Key points</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Always provide initial value</li>
+                                <li>• Return value becomes next accumulator</li>
+                                <li>• Final return is the result</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-code text-green-400 mr-3"></i>
+                        Code Examples
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">Sum all numbers:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-yellow-400">const nums = [1, 2, 3, 4, 5];</span><br/>
+                                <span class="text-green-400">const sum = nums.reduce((acc, n) =&gt; acc + n, 0);</span><br/>
+                                <span class="text-gray-500">// sum = 15</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Count occurrences:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-green-400">const counts = ['a', 'b', 'a', 'c', 'a', 'b']</span><br/>
+                                <span class="text-green-400">.reduce((acc, ch) =&gt; {</span><br/>
+                                <span class="text-green-400">  acc[ch] = (acc[ch] || 0) + 1;</span><br/>
+                                <span class="text-green-400">  return acc;</span><br/>
+                                <span class="text-green-400">}, {});</span><br/>
+                                <span class="text-gray-500">// { a: 3, b: 2, c: 1 }</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Transform to object:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-yellow-400">const users = [</span><br/>
+                                <span class="text-yellow-400">  { id: 1, name: 'Alice' },</span><br/>
+                                <span class="text-yellow-400">  { id: 2, name: 'Bob' }</span><br/>
+                                <span class="text-yellow-400">];</span><br/>
+                                <span class="text-green-400">const byId = users.reduce((acc, user) =&gt; {</span><br/>
+                                <span class="text-green-400">  acc[user.id] = user;</span><br/>
+                                <span class="text-green-400">  return acc;</span><br/>
+                                <span class="text-green-400">}, {});</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Array Methods: find() and some() -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-search text-yellow-400 mr-4"></i>
+                        Array Methods: find() and some()
+                    </h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-purple-500">
+                            <h3 class="text-lg font-semibold text-purple-400 mb-2">
+                                find() <span class="text-sm text-gray-400">(return first match)</span>
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Returns the first element that matches the condition</li>
+                                <li>• Returns undefined if no match found</li>
+                                <li>• Stops searching after finding the first match</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-indigo-500">
+                            <h3 class="text-lg font-semibold text-indigo-400 mb-2">
+                                some() <span class="text-sm text-gray-400">(boolean check)</span>
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Returns true if ANY element matches the condition</li>
+                                <li>• Returns false if no elements match</li>
+                                <li>• Stops searching after finding one match</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-gray-500">
+                            <h3 class="text-lg font-semibold text-gray-400 mb-2">
+                                Related: every() <span class="text-sm text-gray-400">(all must match)</span>
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Returns true only if ALL elements match the condition</li>
+                                <li>• Returns false if any element fails the condition</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-code text-green-400 mr-3"></i>
+                        Code Examples
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">find() Example:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-purple-400">const users = [</span><br/>
+                                <span class="text-gray-400 ml-4">{ id: <span class="text-green-400">1</span>, name: <span class="text-yellow-400">'Alice'</span> },</span><br/>
+                                <span class="text-gray-400 ml-4">{ id: <span class="text-green-400">2</span>, name: <span class="text-yellow-400">'Bob'</span> }</span><br/>
+                                <span class="text-purple-400">];</span><br/><br/>
+                                <span class="text-green-400">const user2 =</span> users.<span class="text-purple-400">find</span>(u <span class="text-green-400">=&gt;</span> u.id <span class="text-green-400">===</span> <span class="text-green-400">2</span>);<br/>
+                                <span class="text-gray-500">// { id: 2, name: 'Bob' }</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">some() Example:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-green-400">const hasId3 =</span> users.<span class="text-indigo-400">some</span>(u <span class="text-green-400">=&gt;</span> u.id <span class="text-green-400">===</span> <span class="text-green-400">3</span>);<br/>
+                                <span class="text-gray-500">// false</span><br/><br/>
+                                <span class="text-green-400">const hasAlice =</span> users.<span class="text-indigo-400">some</span>(u <span class="text-green-400">=&gt;</span> u.name <span class="text-green-400">===</span> <span class="text-yellow-400">'Alice'</span>);<br/>
+                                <span class="text-gray-500">// true</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Comparison with every():</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono">
+                                <span class="text-gray-400">const nums = [2, 4, 6];</span><br/>
+                                <span class="text-green-400">const allEven =</span> nums.<span class="text-gray-400">every</span>(n <span class="text-green-400">=&gt;</span> n % <span class="text-green-400">2</span> <span class="text-green-400">===</span> <span class="text-green-400">0</span>);<br/>
+                                <span class="text-gray-500">// true</span><br/><br/>
+                                <span class="text-green-400">const hasEven =</span> nums.<span class="text-indigo-400">some</span>(n <span class="text-green-400">=&gt;</span> n % <span class="text-green-400">2</span> <span class="text-green-400">===</span> <span class="text-green-400">0</span>);<br/>
+                                <span class="text-gray-500">// true</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Function Syntax (Fixed CSS) -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 p-8 flex flex-col justify-center">
+                <h2 class="text-3xl font-bold mb-6 text-white">Traditional Function Declarations</h2>
+                <div class="space-y-4">
+                    <div class="code-block p-4 text-sm">
+                        <pre><code><span class="code-keyword">function</span> <span class="code-function">add</span>(a, b) {
+  <span class="code-keyword">return</span> a + b;
+}
+
+<span class="code-keyword">const</span> obj = {
+  <span class="code-function">method</span>: <span class="code-keyword">function</span>(x) {
+    <span class="code-keyword">return</span> x * 2;
+  }
+};
+
+<span class="code-keyword">function</span> <span class="code-function">Counter</span>() {
+  <span class="code-keyword">this</span>.n = 0;
+  setTimeout(<span class="code-keyword">function</span>() {
+    <span class="code-keyword">this</span>.n++; <span class="code-comment">// 'this' is not Counter</span>
+  }, 0);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 p-8 flex flex-col justify-center">
+                <h2 class="text-3xl font-bold mb-6 text-white">Modern Arrow Functions</h2>
+                <div class="space-y-4">
+                    <div class="code-block p-4 text-sm">
+                        <pre><code><span class="code-keyword">const</span> <span class="code-function">add2</span> = (a, b) =&gt; a + b; <span class="code-comment">// implicit return</span>
+
+<span class="code-keyword">const</span> obj2 = {
+  <span class="code-function">method</span>(x) { <span class="code-keyword">return</span> x * 2; } <span class="code-comment">// concise method</span>
+};
+
+<span class="code-keyword">function</span> <span class="code-function">Counter2</span>() {
+  <span class="code-keyword">this</span>.n = 0;
+  setTimeout(() =&gt; {
+    <span class="code-keyword">this</span>.n++; <span class="code-comment">// arrow keeps lexical 'this'</span>
+  }, 0);
+}</code></pre>
+                    </div>
+                    <div class="mt-4 text-sm text-blue-200">
+                        <p><i class="fas fa-info-circle mr-2"></i>Arrows have lexical this/arguments, are not constructible, great for callbacks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Asynchronous JavaScript Evolution -->
+    <div class="slide" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div class="w-full h-full flex flex-col justify-center p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-2">
+                    <i class="fas fa-sync-alt text-blue-400 mr-4"></i>
+                    Asynchronous JavaScript Evolution
+                </h1>
+                <p class="text-xl text-blue-200">From Callbacks to Promises to Async/Await</p>
+            </div>
+            <div class="flex justify-center items-center space-x-8">
+                <div class="flex flex-col items-center">
+                    <div class="step-number mb-4">1</div>
+                    <div class="bg-gray-800 rounded-lg p-4 w-64 text-center border-l-4 border-red-500">
+                        <h3 class="text-lg font-semibold text-red-400 mb-2">Callbacks</h3>
+                        <p class="text-gray-300 text-sm">err-first style, inversion of control</p>
+                        <p class="text-gray-300 text-sm">nesting issues, pyramid of doom</p>
+                    </div>
+                </div>
+                <div class="arrow text-3xl">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="step-number mb-4">2</div>
+                    <div class="bg-gray-800 rounded-lg p-4 w-64 text-center border-l-4 border-yellow-500">
+                        <h3 class="text-lg font-semibold text-yellow-400 mb-2">Promises</h3>
+                        <p class="text-gray-300 text-sm">then/catch/finally, composition</p>
+                        <p class="text-gray-300 text-sm">Promise.all, race, allSettled</p>
+                    </div>
+                </div>
+                <div class="arrow text-3xl">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="step-number mb-4">3</div>
+                    <div class="bg-gray-800 rounded-lg p-4 w-64 text-center border-l-4 border-green-500">
+                        <h3 class="text-lg font-semibold text-green-400 mb-2">async/await</h3>
+                        <p class="text-gray-300 text-sm">built on Promises, sequential-looking</p>
+                        <p class="text-gray-300 text-sm">try/catch for error handling</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 bg-gray-800 rounded-lg p-4 border-l-4 border-blue-500 max-w-4xl mx-auto">
+                <p class="text-blue-400 font-semibold mb-2">Event Loop:</p>
+                <p class="text-gray-300 text-sm">Tasks vs microtasks; Promise reactions run in microtasks. Avoid blocking the main thread by keeping async operations non-blocking.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Callback Hell: The Pyramid of Doom -->
+    <div class="slide" style="background: linear-gradient(135deg, #7c2d12 0%, #dc2626 100%);">
+        <div class="w-full h-full flex flex-col justify-center p-8">
+            <div class="flex flex-col items-center">
+                <h1 class="text-5xl font-bold text-white mb-4">
+                    <i class="fas fa-exclamation-triangle text-yellow-300 mr-4"></i>
+                    Callback Hell: The Pyramid of Doom
+                </h1>
+                <p class="text-xl text-red-200 mb-8">Nested callbacks creating unreadable, unmaintainable code</p>
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-4xl border-l-4 border-red-500">
+                    <div class="code-block p-4 text-sm">
+                        <pre><code><span class="code-keyword">function</span> <span class="code-function">loadConfig</span>(callback) {
+  <span class="code-function">fs.readFile</span>(<span class="code-string">'config.json'</span>, <span class="code-string">'utf8'</span>, (err, data) =&gt; {
+    <span class="code-keyword">if</span> (err) <span class="code-keyword">return</span> <span class="code-function">callback</span>(err);
+    <span class="code-function">fs.readFile</span>(<span class="code-string">'users.txt'</span>, <span class="code-string">'utf8'</span>, (err, users) =&gt; {
+      <span class="code-keyword">if</span> (err) <span class="code-keyword">return</span> <span class="code-function">callback</span>(err);
+      <span class="code-function">getUser</span>(users, (err, user) =&gt; {
+        <span class="code-keyword">if</span> (err) <span class="code-keyword">return</span> <span class="code-function">callback</span>(err);
+        <span class="code-function">sendEmail</span>(user, data, (err) =&gt; {
+          <span class="code-keyword">if</span> (err) <span class="code-keyword">return</span> <span class="code-function">callback</span>(err);
+          <span class="code-function">logActivity</span>(user, (err) =&gt; {
+            <span class="code-keyword">if</span> (err) <span class="code-keyword">return</span> <span class="code-function">callback</span>(err);
+            <span class="code-function">callback</span>(<span class="code-keyword">null</span>, <span class="code-string">'All operations completed'</span>);
+          });
+        });
+      });
+    });
+  });
+}</code></pre>
+                    </div>
+                </div>
+                <div class="mt-6 bg-gray-800 rounded-lg p-4 w-full max-w-4xl border-l-4 border-yellow-400">
+                    <div class="grid grid-cols-3 gap-4 text-sm">
+                        <div class="flex items-start">
+                            <div class="bg-red-600 rounded-full p-2 mr-3 mt-1">
+                                <i class="fas fa-times text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-red-400 font-semibold mb-1">Deep Nesting</h3>
+                                <p class="text-gray-300">Multiple levels of indentation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-600 rounded-full p-2 mr-3 mt-1">
+                                <i class="fas fa-times text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-red-400 font-semibold mb-1">Duplicated Error Handling</h3>
+                                <p class="text-gray-300">Repeated error checks at each level</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-600 rounded-full p-2 mr-3 mt-1">
+                                <i class="fas fa-times text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-red-400 font-semibold mb-1">Hard to Test</h3>
+                                <p class="text-gray-300">Difficult to compose and unit test</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Promises: Flatten the Pyramid -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="max-w-md">
+                    <h1 class="text-4xl font-bold text-white mb-6">
+                        <i class="fas fa-link text-yellow-400 mr-4"></i>
+                        Promises: Flatten the Pyramid
+                    </h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-green-500">
+                            <h3 class="text-lg font-semibold text-green-400 mb-2">What Promises Solve</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Eliminate deep callback nesting</li>
+                                <li>• Enable chainable .then() calls</li>
+                                <li>• Centralized error handling with .catch()</li>
+                                <li>• Composition with Promise.all(), .race(), etc.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-blue-500">
+                            <h3 class="text-lg font-semibold text-blue-400 mb-2">Key Concepts</h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Promise state: pending → fulfilled/rejected</li>
+                                <li>• .then() for success, .catch() for errors</li>
+                                <li>• .finally() for cleanup</li>
+                                <li>• Always return values from .then() to chain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center p-8">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-lg border-l-4 border-yellow-400">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <i class="fas fa-code text-green-400 mr-3"></i>
+                        Promise Chain Example
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-white font-semibold mb-1">Flattened Chain:</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono text-xs">
+                                <span class="text-blue-400">read('a.txt')</span><br/>
+                                <span class="text-gray-500">  .then(a =&gt; Promise.all([a, read('b.txt')]))</span><br/>
+                                <span class="text-gray-500">  .then(([a, b]) =&gt; Promise.all([getUser(a), b]))</span><br/>
+                                <span class="text-gray-500">  .then(([user, b]) =&gt; sendEmail(user, b))</span><br/>
+                                <span class="text-gray-500">  .then(() =&gt; 'done')</span><br/>
+                                <span class="text-red-400">  .catch(handleError);</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Before (Callback Hell):</p>
+                            <div class="bg-gray-900 rounded p-3 text-gray-300 font-mono text-xs">
+                                <span class="text-red-400">fs.readFile('a.txt', (err, a) =&gt; {</span><br/>
+                                <span class="text-red-400">  if (err) return cb(err);</span><br/>
+                                <span class="text-red-400">  fs.readFile('b.txt', (err, b) =&gt; {</span><br/>
+                                <span class="text-red-400">    if (err) return cb(err);</span><br/>
+                                <span class="text-gray-500">    ...nested...more...</span><br/>
+                                <span class="text-red-400">  });</span><br/>
+                                <span class="text-red-400">});</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Async/Await -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex">
+            <div class="w-1/2 p-8 flex flex-col justify-center">
+                <h2 class="text-3xl font-bold mb-6 text-white">Promise Chains</h2>
+                <div class="space-y-4">
+                    <div class="code-block p-4 text-sm">
+                        <pre><code><span class="code-function">read</span>(<span class="code-string">'a.txt'</span>)
+  .<span class="code-function">then</span>(a =&gt; <span class="code-function">read</span>(<span class="code-string">'b.txt'</span>).<span class="code-function">then</span>(b =&gt; ({ a, b })))
+  .<span class="code-function">then</span>(({ a, b }) =&gt; <span class="code-function">getUser</span>(a).<span class="code-function">then</span>(user =&gt; ({ user, b })))
+  .<span class="code-function">then</span>(({ user, b }) =&gt; <span class="code-function">sendEmail</span>(user, b))
+  .<span class="code-function">catch</span>(handleError);</code></pre>
+                    </div>
+                    <div class="mt-4 text-sm text-blue-200">
+                        <p><i class="fas fa-link mr-2"></i>Chaining with .then() and .catch()</p>
+                        <p><i class="fas fa-exclamation-triangle mr-2"></i>Can become nested with complex flows</p>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 p-8 flex flex-col justify-center">
+                <h2 class="text-3xl font-bold mb-6 text-white">Async/Await</h2>
+                <div class="space-y-4">
+                    <div class="code-block p-4 text-sm">
+                        <pre><code><span class="code-keyword">async</span> <span class="code-keyword">function</span> <span class="code-function">run</span>() {
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">const</span> [a, b] = <span class="code-keyword">await</span> <span class="code-function">Promise</span>.<span class="code-function">all</span>([
+      <span class="code-function">read</span>(<span class="code-string">'a.txt'</span>), 
+      <span class="code-function">read</span>(<span class="code-string">'b.txt'</span>)
+    ]);
+    <span class="code-keyword">const</span> user = <span class="code-keyword">await</span> <span class="code-function">getUser</span>(a);
+    <span class="code-keyword">await</span> <span class="code-function">sendEmail</span>(user, b);
+    <span class="code-keyword">return</span> <span class="code-string">'done'</span>;
+  } <span class="code-keyword">catch</span> (e) { <span class="code-function">handleError</span>(e); }
+}</code></pre>
+                    </div>
+                    <div class="mt-4 text-sm text-blue-200">
+                        <p><i class="fas fa-code mr-2"></i>Sequential-looking async code</p>
+                        <p><i class="fas fa-shield-alt mr-2"></i>Try/catch for error handling</p>
+                        <p><i class="fas fa-layer-group mr-2"></i>Promise.all for parallelism</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Summary and Best Practices -->
+    <div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="flex flex-col w-full max-w-5xl">
+                <div class="mb-8">
+                    <h1 class="text-5xl font-bold text-white mb-4">
+                        <i class="fas fa-star text-yellow-400 mr-4"></i>
+                        Summary and Best Practices
+                    </h1>
+                    <p class="text-xl text-blue-200">Key takeaways for modern JavaScript development</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-green-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Variable Declarations</h3>
+                                <p class="text-blue-200">Prefer <span class="text-yellow-400 font-mono">const</span>; use <span class="text-yellow-400 font-mono">let</span> when reassignment is needed; avoid <span class="text-yellow-400 font-mono">var</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-code text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Array Methods</h3>
+                                <p class="text-blue-200">Favor <span class="text-yellow-400 font-mono">map/filter/reduce/find/some</span> for clarity and immutability</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-arrow-right text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Arrow Functions</h3>
+                                <p class="text-blue-200">Use for concise callbacks; remember lexical <span class="text-yellow-400 font-mono">this</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-orange-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-sync-alt text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Async Patterns</h3>
+                                <p class="text-blue-200">Avoid callback hell: use Promises or async/await; compose with <span class="text-yellow-400 font-mono">Promise.all</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-exclamation-triangle text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Error Handling</h3>
+                                <p class="text-blue-200">Always handle errors (<span class="text-yellow-400 font-mono">.catch</span> or <span class="text-yellow-400 font-mono">try/catch</span>)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-teal-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-tools text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">Development Tools</h3>
+                                <p class="text-blue-200">Transpile with Babel if targeting older environments; lint and format code</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-gray-800 rounded-lg p-4 border-l-4 border-yellow-400">
+                    <p class="text-yellow-400 font-semibold mb-2">Modern Development Best Practices:</p>
+                    <p class="text-gray-300">Keep functions pure when possible; avoid mutating shared state; write readable, maintainable code with consistent styling</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+            
+            const currentSlideElement = document.getElementById('current-slide');
+            const totalSlidesElement = document.getElementById('total-slides');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Initialize slide counter
+            totalSlidesElement.textContent = totalSlides;
+            updateSlideCounter();
+            
+            // Navigation functions
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                currentSlide = index;
+                updateSlideCounter();
+                updateNavButtons();
+            }
+            
+            function updateSlideCounter() {
+                currentSlideElement.textContent = currentSlide + 1;
+            }
+            
+            function updateNavButtons() {
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+            
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+            
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'Home') showSlide(0);
+                if (e.key === 'End') showSlide(totalSlides - 1);
+            });
+            
+            // Initialize
+            updateNavButtons();
+        });
+    </script>
+</body>
+</html>
